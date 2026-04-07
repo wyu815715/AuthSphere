@@ -1,0 +1,41 @@
+### register with query params
+POST http://localhost:8080/auth/register?username=max&password=234&email=m2@b.com
+
+###
+POST http://localhost:8080/auth/login?username=max&password=234
+
+###
+GET http://localhost:8080/test
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYXgiLCJpYXQiOjE3NzUxMTgxODYsImV4cCI6MTc3NTEyMTc4Nn0.zO_LlbHoqkhiwfb6R_btlbGPPM09Dobd70pHTaX4Aq33lcW5J5S8uancJZlGRp4Tc6II9qrTPoCmju5MkVfBMA
+
+####
+GET http://localhost:8080/user/username
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYXgiLCJpYXQiOjE3NzU1NDM5MTQsImV4cCI6MTc3NTU0NzUxNH0.8XTnzWKQ-1qH1RFCdvDoFowDJs8baP9kSe2UxiePWVdnPWkHU_X47F2z36gyUwI4Pt4cOaRp_Jm7kWPZXZ4aRA
+
+
+###
+GET http://localhost:8080/user/read
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0NTAwNSwiZXhwIjoxNzc1NTQ4NjA1fQ.Bbgj-Se5zyie4UaQCgISGNKhd3F8GHRG1HrzYmDcCvSRnZmtQsXUVWbvFHO9gQf6GOQGaQNVVChXzE1xeE6_hg
+
+
+
+
+
+### User delete should be failt!
+GET http://localhost:8080/user/delete
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0NTAwNSwiZXhwIjoxNzc1NTQ4NjA1fQ.Bbgj-Se5zyie4UaQCgISGNKhd3F8GHRG1HrzYmDcCvSRnZmtQsXUVWbvFHO9gQf6GOQGaQNVVChXzE1xeE6_hg
+
+
+
+
+
+
+###  Login Admin
+POST http://localhost:8080/auth/login?username=admin&password=123
+
+###
+GET http://localhost:8080/admin/test
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0NTAwNSwiZXhwIjoxNzc1NTQ4NjA1fQ.Bbgj-Se5zyie4UaQCgISGNKhd3F8GHRG1HrzYmDcCvSRnZmtQsXUVWbvFHO9gQf6GOQGaQNVVChXzE1xeE6_hg
+
+
+
