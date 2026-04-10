@@ -1,9 +1,5 @@
 package com.authsphere.authserver.security;
 
-import com.authsphere.authserver.entity.Permission;
-import com.authsphere.authserver.entity.Role;
-import com.authsphere.authserver.entity.User;
-import com.authsphere.authserver.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,15 +11,13 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    private final UserRepository userRepository;
+    public JwtAuthenticationFilter() {
 
-    public JwtAuthenticationFilter(UserRepository userRepository) {
-        this.userRepository = userRepository;
+
     }
 
     @Override
@@ -42,18 +36,15 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
             try {
                 String username = JwtUtil.extractUsername(token);
-                User user = userRepository.findByUsername(username).orElseThrow();
-                List<SimpleGrantedAuthority> authorities = new ArrayList<>();
+                List<String> authoritiesStr = JwtUtil.extractAuthorities(token);
 
-                for(Role role:user.getRoles()) {
-                    authorities.add(new SimpleGrantedAuthority(role.getName()));
-                    for(Permission permission: role.getPermissions()){
-                        authorities.add(new SimpleGrantedAuthority(permission.getName()));
-                    }
-
-                }
+                List<SimpleGrantedAuthority> authorities =
+                        authoritiesStr.stream()
+                                .map(SimpleGrantedAuthority::new)
+                                .toList();
 
                 System.out.println("Authorities: " + authorities);
+
 
                 // 👉
                 SecurityContextHolder.getContext().setAuthentication(

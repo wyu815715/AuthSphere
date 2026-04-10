@@ -1,7 +1,7 @@
 ### register with query params
 POST http://localhost:8080/auth/register?username=max&password=234&email=m2@b.com
 
-###
+### Login With User
 POST http://localhost:8080/auth/login?username=max&password=234
 
 ###
@@ -15,7 +15,8 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYXgiLCJpYXQiOjE3NzU1NDM5M
 
 ###
 GET http://localhost:8080/user/read
-Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0NTAwNSwiZXhwIjoxNzc1NTQ4NjA1fQ.Bbgj-Se5zyie4UaQCgISGNKhd3F8GHRG1HrzYmDcCvSRnZmtQsXUVWbvFHO9gQf6GOQGaQNVVChXzE1xeE6_hg
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYXgiLCJhdXRob3JpdGllcyI6WyJST0xFX1VTRVIiLCJ1c2VyOnJlYWQiLCJvcmRlcjpyZWFkIl0sImlhdCI6MTc3NTU1Mjc4NywiZXhwIjoxNzc1NTU2Mzg3fQ.vsbB6uqDCbkCSgJMM-BI-E2WPGofc-9-c4hTSWAsgiAhsu5xC-DLN-BseKUOC6OpD4C8JyejcFWs-maBNgb5DA
+
 
 
 
@@ -23,7 +24,8 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0N
 
 ### User delete should be failt!
 GET http://localhost:8080/user/delete
-Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0NTAwNSwiZXhwIjoxNzc1NTQ4NjA1fQ.Bbgj-Se5zyie4UaQCgISGNKhd3F8GHRG1HrzYmDcCvSRnZmtQsXUVWbvFHO9gQf6GOQGaQNVVChXzE1xeE6_hg
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJ1c2VyOndyaXRlIiwib3JkZXI6dXBkYXRlIiwidXNlcjpyZWFkIiwib3JkZXI6cmVhZCIsInVzZXI6ZGVsZXRlIl0sImlhdCI6MTc3NTU1Mjg5MCwiZXhwIjoxNzc1NTU2NDkwfQ.CynzJBzgAIkMmm1B--00bKDyiiXk7BzfwA6LwozvW4O2B3Lsw520e2GF0Qw3B5jDUMUEgETDAz6RqbagkNoaFA
+
 
 
 
@@ -35,7 +37,8 @@ POST http://localhost:8080/auth/login?username=admin&password=123
 
 ###
 GET http://localhost:8080/admin/test
-Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImlhdCI6MTc3NTU0NTAwNSwiZXhwIjoxNzc1NTQ4NjA1fQ.Bbgj-Se5zyie4UaQCgISGNKhd3F8GHRG1HrzYmDcCvSRnZmtQsXUVWbvFHO9gQf6GOQGaQNVVChXzE1xeE6_hg
+Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJhZG1pbiIsImF1dGhvcml0aWVzIjpbIlJPTEVfQURNSU4iLCJ1c2VyOndyaXRlIiwib3JkZXI6dXBkYXRlIiwidXNlcjpyZWFkIiwib3JkZXI6cmVhZCIsInVzZXI6ZGVsZXRlIl0sImlhdCI6MTc3NTU1Mjg5MCwiZXhwIjoxNzc1NTU2NDkwfQ.CynzJBzgAIkMmm1B--00bKDyiiXk7BzfwA6LwozvW4O2B3Lsw520e2GF0Qw3B5jDUMUEgETDAz6RqbagkNoaFA
+
 
 
 
