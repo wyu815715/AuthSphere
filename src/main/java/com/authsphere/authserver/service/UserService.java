@@ -23,10 +23,12 @@ public class UserService {
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
+    private final AuthCacheService cacheService;
 
-    public UserService(UserRepository userRepository, RoleRepository roleRepository){
+    public UserService(UserRepository userRepository, RoleRepository roleRepository, AuthCacheService cacheService){
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
+        this.cacheService = cacheService;
     }
  // register new user
     public User register(String username, String password, String email) {
@@ -79,7 +81,21 @@ public class UserService {
 //        response.setEmail(user.getEmail());
        // return response
        return JwtUtil.generateToken(user.getUsername(),authorities);
+    }
 
 
+    public void changeUserRole(String username, String roleName) {
+
+        User user = userRepository.findByUsername(username)
+                .orElseThrow();
+
+        Role role = roleRepository.findByName(roleName)
+                .orElseThrow();
+
+        user.setRoles(Set.of(role));
+        userRepository.save(user);
+
+        // 🔥 Ticket
+        cacheService.deleteAuthorities(username);
     }
 }
