@@ -1,11 +1,11 @@
 package com.authsphere.authserver.service;
 
+import com.authsphere.authserver.dto.LoginResponse;
 import com.authsphere.authserver.entity.Permission;
 import com.authsphere.authserver.entity.Role;
 import com.authsphere.authserver.entity.User;
 import com.authsphere.authserver.repository.RoleRepository;
 import com.authsphere.authserver.repository.UserRepository;
-import com.authsphere.authserver.security.JwtUtil;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -24,11 +24,13 @@ public class UserService {
     private final RoleRepository roleRepository;
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final AuthCacheService cacheService;
+    private final TokenService tokenService;
 
-    public UserService(UserRepository userRepository, RoleRepository roleRepository, AuthCacheService cacheService){
+    public UserService(UserRepository userRepository, RoleRepository roleRepository, AuthCacheService cacheService, TokenService tokenService){
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
         this.cacheService = cacheService;
+        this.tokenService = tokenService;
     }
  // register new user
     public User register(String username, String password, String email) {
@@ -55,7 +57,7 @@ public class UserService {
      * @return
      */
 
-    public String login(String username, String password) {
+    public String login(String username, String password, String clientId) {
 
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -80,7 +82,7 @@ public class UserService {
 //        response.setUsername(user.getUsername());
 //        response.setEmail(user.getEmail());
        // return response
-       return JwtUtil.generateToken(user.getUsername(),authorities);
+       return tokenService.generateToken(user.getUsername(),clientId,authorities);
     }
 
 

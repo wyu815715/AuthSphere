@@ -17,6 +17,8 @@ Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYXgiLCJpYXQiOjE3NzU1NDM5M
 GET http://localhost:8080/user/read
 Authorization: Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJtYXgiLCJhdXRob3JpdGllcyI6WyJST0xFX1VTRVIiLCJ1c2VyOnJlYWQiLCJvcmRlcjpyZWFkIl0sImlhdCI6MTc3NTgxMjgwNSwiZXhwIjoxNzc1ODE2NDA1fQ.lNlzI8puWsmf9oeyv1FP9CZKC5DoOZv2PW8yJsqMu37vH_N-E7ScoSx2kPhezKXYuL-iuqRD6TV_xs_afary6A
 
+###
+POST http://localhost:8080/clients/create?clientId=system_B&rawSecret=12345
 
 
 
